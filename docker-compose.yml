@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: squizzy
+    restart: always
+    expose:
+      - "80"
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
+    name: web
